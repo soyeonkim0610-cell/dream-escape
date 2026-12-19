@@ -1,0 +1,200 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>DREAM ESCAPE</title><style>
+*{box-sizing:border-box}body{margin:0;background:#d7d1c8;font-family:Arial,'Apple SD Gothic Neo',sans-serif;color:#29283b;display:flex;justify-content:center}#app{width:min(100vw,430px);height:100dvh;min-height:0;max-height:920px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 31px,#7771 32px),#eee9df}.screen{display:none;position:absolute;inset:0;overflow:auto;padding:22px 19px}.active{display:flex;flex-direction:column}h1{font-size:42px;line-height:1;color:#57528c;letter-spacing:3px;margin:25px 0 10px}h2{color:#57528c}button{font:inherit;color:#57528c;background:#faf7f0;border:1.5px solid #57528c;border-radius:8px;padding:12px;box-shadow:2px 3px 0 #57528c22}button:active{transform:translateY(2px)}.primary{background:#57528c;color:white}.sub{font-size:11px;letter-spacing:2px;color:#777}.menu{display:grid;gap:11px;width:76%;margin:20px auto}.doodle{text-align:center;color:#7771a8;font-size:27px;letter-spacing:9px}.note{text-align:center;font-size:11px;color:#777}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px dashed #999}.maps{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:25px}.map{min-height:65px;text-align:left;font-size:13px}.map small{display:block;color:#888;margin-top:5px}.sceneLabel{position:absolute;top:5px;left:8px;font-size:10px;letter-spacing:2px;color:#57528c;opacity:.7}.scene{position:relative;flex:1;min-height:350px;border:2px solid #77718b;border-radius:8px;overflow:hidden;background:linear-gradient(#d6d8d0 0 58%,#aaa69d 58%)}.window{position:absolute;top:13%;left:10%;width:35%;height:32%;border:5px double #77718b;background:linear-gradient(#b6c4c7 0 60%,#87968c 60%)}.clock{position:absolute;top:14%;right:12%;width:65px;height:65px;border:3px solid #57528c;border-radius:50%;display:grid;place-items:center;background:#eee9df;font-size:22px}.desk{position:absolute;bottom:18%;left:15%;width:70%;height:16%;background:#a18f7f;border:3px solid #665b5a}.drawer{position:absolute;bottom:4%;left:25%;width:50%;height:15%;background:#87786d;border:3px solid #5d5360}.hot{position:absolute;font-size:11px;padding:6px;background:#ffffffbb;border-style:dashed}.clockhot{right:8%;top:32%}.deskh{left:38%;bottom:21%}.drawh{left:39%;bottom:6%}.hud{display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px}.hud span{background:#fff9;padding:6px;border-radius:5px}.controls{display:flex;justify-content:space-between;gap:6px;align-items:center;margin:10px 0}.controls button{padding:10px;min-width:54px}.inventory{border-top:1px dashed #999;padding-top:8px;font-size:12px;min-height:42px}.modal{display:none;position:absolute;inset:0;background:#17172788;z-index:5;align-items:center;padding:22px}.modal.show{display:flex}.dialog{white-space:pre-line;background:#eee9df;border:2px solid #57528c;border-radius:9px;padding:18px;width:100%}.dialog input{font:inherit;width:100%;padding:12px;margin:10px 0;border:1px solid #777}#toast{display:none;position:absolute;bottom:95px;left:50%;transform:translateX(-50%);background:#29283b;color:white;border-radius:20px;padding:9px 14px;font-size:12px;white-space:nowrap;z-index:9}
+
+/* 맵별 공간 연출: 손그림 질감과 생활 오브젝트 */
+.scene{isolation:isolate;transform-style:preserve-3d;transition:background .35s,border-color .35s}
+.scene:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.28;background:repeating-linear-gradient(3deg,transparent 0 17px,#fff8 18px 19px),radial-gradient(ellipse at 50% 10%,#fff9,transparent 65%)}
+.scene:after{content:"";position:absolute;left:-5%;right:-5%;bottom:0;height:8%;background:repeating-linear-gradient(90deg,#514c5a22 0 2px,transparent 2px 38px);border-top:2px dashed #514c5a66;pointer-events:none}
+.prop{position:absolute;z-index:1;border:2px solid #514b5e;border-radius:3px;box-shadow:3px 4px 0 #39334822;cursor:pointer;pointer-events:auto}.prop:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.shelf{right:5%;top:39%;width:23%;height:30%;border-width:3px 0 0;background:linear-gradient(transparent 31%,#65596a 32% 35%,transparent 36% 64%,#65596a 65% 68%,transparent 69%);}
+.shelf:before{content:"";position:absolute;left:0;top:-5px;width:100%;height:5px;background:#9a806f;border:1px solid #514b5e}
+.books{position:absolute;right:8%;top:43%;width:17%;height:9%;background:repeating-linear-gradient(90deg,#b86f70 0 7px,#e2c58c 7px 13px,#6c8e88 13px 20px);border:1px solid #514b5e;transform:rotate(-2deg)}
+.lamp{position:absolute;left:8%;top:35%;width:13%;height:23%;background:linear-gradient(90deg,transparent 45%,#5c5262 46% 53%,transparent 54%);}
+.lamp:before{content:"";position:absolute;top:0;left:0;width:100%;height:35%;background:#e6c98b;border:2px solid #65596a;border-radius:50% 50% 15% 15%}
+.plant{position:absolute;left:5%;bottom:16%;width:13%;height:18%;background:#9b7869;clip-path:polygon(10% 55%,90% 55%,78% 100%,22% 100%)}
+.plant:before{content:"";position:absolute;left:15%;top:-55%;width:70%;height:70%;background:#648a70;clip-path:polygon(50% 0,62% 42%,100% 20%,75% 65%,95% 90%,50% 70%,8% 95%,27% 58%,0 25%,40% 42%)}
+.rug{position:absolute;left:30%;bottom:8%;width:42%;height:13%;border:2px dashed #695e79;border-radius:50%;background:#e6d3ba88;transform:rotate(-5deg)}
+.poster{position:absolute;left:54%;top:10%;width:20%;height:22%;border:4px double #6b5c6b;background:repeating-linear-gradient(135deg,#f5e6c8 0 8px,#b6b0c7 8px 12px);transform:rotate(2deg)}
+.sofa{position:absolute;left:8%;bottom:18%;width:37%;height:18%;border:3px solid #514b5e;border-radius:12px 12px 3px 3px;background:#9a8294}
+.sofa:before{content:"";position:absolute;left:8%;right:8%;top:-22%;height:30%;border:2px solid #514b5e;border-radius:8px;background:#b99aaa}
+.scene .window{box-shadow:inset 0 0 0 3px #fff5}
+.scene .desk{z-index:2}.scene .drawer{z-index:2}
+.hot{z-index:4;max-width:44%;white-space:normal}
+/* 공간의 골격도 맵 테마에 따라 달라진다. */
+.scene.arch-forest .window{border-radius:48% 48% 4px 4px;background:linear-gradient(#b9d6bd 0 55%,#64896b 56%)}
+.scene.arch-forest .desk{border-radius:45% 45% 3px 3px;background:#8b765e!important}
+.scene.arch-water .window{border-radius:45%;background:radial-gradient(ellipse,#d9f5f3 0 20%,#6da6b0 70%)}
+.scene.arch-water .clock{border-radius:12px;transform:rotate(-7deg)}
+.scene.arch-industrial .window{height:24%;border-radius:0;background:repeating-linear-gradient(90deg,#8d9ba3 0 8px,#d4d9d7 9px 12px)}
+.scene.arch-industrial .desk{height:11%;border-radius:0;background:#777d82!important}
+.scene.arch-library .window{width:22%;height:39%;left:39%;border:8px double #6e5c4d;background:#d8c9a7}
+.scene.arch-library .shelf{height:43%;top:30%;width:31%}
+.scene.arch-pink .desk{border-radius:18px;background:#c79aaf!important}
+.scene.arch-pink .rug{border-radius:14px;transform:rotate(0)!important;background:#f4dce8}
+.scene.arch-mirror .window{background:linear-gradient(110deg,#e9f4f2,#8796a8,#f7f1e8);border:6px double #aaa}
+.scene.arch-mirror .poster{transform:scaleX(-1) rotate(2deg)}
+.scene.arch-sky .window{border:0;border-radius:50%;background:radial-gradient(ellipse,#fff 0 15%,#c6d9ef 16% 60%,transparent 61%)}
+.scene.arch-clock .clock{width:92px;height:92px;font-size:30px;top:9%;right:10%}
+.scene.arch-toy .desk{border-radius:12px;background:#d1b26e!important;box-shadow:inset 0 0 0 5px #f3dfaa}
+.scene.arch-mono{filter:grayscale(1)}
+.oculi{position:absolute;z-index:3;width:46px;height:30px;padding:0;font-size:0;cursor:pointer;pointer-events:auto;border:2px solid #514b5e;border-radius:55% 55% 48% 48%;background:#fff;left:calc(50% - 23px);top:23%;box-shadow:2px 3px 0 #39334833;animation:oculiFloat 3.2s ease-in-out infinite}
+.oculi:before{content:"";position:absolute;width:14px;height:14px;border-radius:50%;background:#8295a8;left:14px;top:7px;border:1px solid #514b5e}
+.oculi:after{content:"";position:absolute;width:5px;height:5px;border-radius:50%;background:#242333;left:19px;top:11px;box-shadow:0 0 0 2px #fff8}
+.oculi .lid{position:absolute;z-index:2;left:-2px;right:-2px;top:-2px;height:0;background:#c7b9aa;border-bottom:2px solid #514b5e;border-radius:55% 55% 0 0;animation:oculiBlink 5.5s infinite}
+@keyframes oculiFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@keyframes oculiBlink{0%,92%,100%{height:0}94%,96%{height:100%}}
+
+@media(max-height:740px){.scene{min-height:300px}.screen{padding-top:14px;padding-bottom:12px}.hud{margin-bottom:6px}.controls{margin:6px 0}}
+</style></head><body><main id="app">
+<section id="home" class="screen active"><div class="sub">A HAND-DRAWN DREAM WORLD</div><div class="doodle" aria-label="손으로 그린 별과 구름"><svg viewBox="0 0 330 78" width="100%" height="78" role="img"><g fill="none" stroke="#7771a8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M28 38 Q33 29 40 37 Q48 25 57 36 Q68 35 67 44 Q66 52 53 51 L35 52 Q23 51 28 38Z"/><path d="M111 14 Q114 25 125 27 Q114 30 111 42 Q108 30 97 27 Q108 24 111 14Z"/><path d="M178 19 Q181 29 191 31 Q181 34 178 45 Q175 34 165 31 Q175 28 178 19Z"/><path d="M265 32 Q269 21 273 32 Q284 34 274 40 Q273 51 267 42 Q255 44 261 36Z"/><path d="M75 63 Q83 56 91 63 M218 59 Q226 53 234 59"/><path d="M145 61 l4 5 7 -10"/></g><g fill="#7771a8"><circle cx="84" cy="20" r="2"/><circle cx="242" cy="17" r="2"/><circle cx="303" cy="58" r="2"/></g></svg></div><h1>DREAM<br>ESCAPE</h1><p class="sub">누군가의 머릿속에 그려진, 이상하고 낯선 세계.</p><div class="menu"><button class="primary" onclick="show('maps')">시작하기　→</button><button onclick="show('maps')">맵 선택</button><button onclick="attendance()">오늘의 출석</button><button onclick="show('about')">게임 정보</button></div></section>
+<section id="maps" class="screen"><div class="top"><button onclick="show('home')">← 뒤로</button><b>MAP SELECT</b><span><svg viewBox="0 0 28 18" width="22" height="15" style="vertical-align:-3px" aria-hidden="true"><path d="M2 9 Q14 -2 26 9 Q14 20 2 9Z" fill="none" stroke="#57528c" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="9" r="3.2" fill="none" stroke="#57528c" stroke-width="1.5"/><path d="M13 5 Q15 3 17 5" fill="none" stroke="#57528c" stroke-width="1"/></svg> <b id="eyes">10</b></span></div><h2>어느 세계로 들어갈까?</h2><div class="sub">WORLD LIST · 100 MAPS</div><div class="maps" id="maplist"></div></section>
+<section id="entry" class="screen"><div class="top"><button onclick="show('maps')">← 맵 목록</button><b>WORLD ENTRY</b><span><svg viewBox="0 0 28 18" width="22" height="15" style="vertical-align:-3px" aria-hidden="true"><path d="M2 9 Q14 -2 26 9 Q14 20 2 9Z" fill="none" stroke="#57528c" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="9" r="3.2" fill="none" stroke="#57528c" stroke-width="1.5"/><path d="M13 5 Q15 3 17 5" fill="none" stroke="#57528c" stroke-width="1"/></svg> <b class="eyeCount">10</b></span></div><div style="margin:auto 0;text-align:center"><div class="doodle"><svg viewBox="0 0 220 60" width="220" height="60"><g fill="none" stroke="#7771a8" stroke-width="2" stroke-linecap="round"><path d="M12 32 Q20 12 34 29 Q47 13 58 31 Q69 43 48 45 L22 44 Q8 42 12 32Z"/><path d="M110 7 Q114 21 128 25 Q114 29 110 44 Q106 29 92 25 Q106 21 110 7Z"/><path d="M174 22 l5 9 10 2 -8 7 2 10 -9 -5 -9 5 2 -10 -8 -7 10 -2Z"/></g></svg></div><h1 id="maptitle" style="font-size:34px"></h1><p>문 너머에는 무엇이 있을까?</p><p class="sub">주변을 조사하고 단서를 모아 탈출하세요.</p><button class="primary" style="width:85%;margin-top:24px" onclick="startGame()">이 맵 시작하기</button></div></section>
+<section id="game" class="screen"><div class="hud"><span>진행 <b id="progress">0</b>%</span><span id="playingMap">백룸</span><span><svg viewBox="0 0 28 18" width="22" height="15" style="vertical-align:-3px" aria-hidden="true"><path d="M2 9 Q14 -2 26 9 Q14 20 2 9Z" fill="none" stroke="#57528c" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="9" r="3.2" fill="none" stroke="#57528c" stroke-width="1.5"/><path d="M13 5 Q15 3 17 5" fill="none" stroke="#57528c" stroke-width="1"/></svg> <b class="eyeCount">10</b></span></div><div class="scene" id="scene"><div class="window" id="propA"></div><div class="clock" id="clock">Ⅲ</div><div class="desk prop" role="button" tabindex="0" onclick="inspect('desk')" aria-label="책상 조사"></div><div class="drawer prop" role="button" tabindex="0" onclick="inspect('drawer')" aria-label="서랍 조사"></div><div class="prop shelf" role="button" tabindex="0" onclick="inspect('shelf')" aria-label="선반 조사"></div><div class="prop books" role="button" tabindex="0" onclick="inspect('books')" aria-label="책 조사"></div><div class="prop lamp" role="button" tabindex="0" onclick="inspect('lamp')" aria-label="조명 조사"></div><div class="prop plant" role="button" tabindex="0" onclick="inspect('plant')" aria-label="화분 조사"></div><div class="prop rug" role="button" tabindex="0" onclick="inspect('rug')" aria-label="러그 조사"></div><div class="prop poster" role="button" tabindex="0" onclick="inspect('poster')" aria-label="액자 조사"></div><div class="sceneLabel" id="sceneLabel">낯선 공간</div><button class="hot clockhot" onclick="inspect('clueA')" id="hotA">벽면 조사</button><button class="hot deskh" onclick="inspect('clueB')" id="hotB">물건 조사</button><button class="hot drawh" onclick="inspect('exit')">출구 조사</button></div><div class="controls"><button onclick="rotate(-1)">◀</button><small id="view">시점 1 / 6</small><button onclick="rotate(1)">▶</button><button onclick="hint()">힌트 <svg viewBox="0 0 28 18" width="22" height="15" style="vertical-align:-3px" aria-hidden="true"><path d="M2 9 Q14 -2 26 9 Q14 20 2 9Z" fill="none" stroke="#57528c" stroke-width="1.7" stroke-linecap="round"/><circle cx="14" cy="9" r="3.2" fill="none" stroke="#57528c" stroke-width="1.5"/><path d="M13 5 Q15 3 17 5" fill="none" stroke="#57528c" stroke-width="1"/></svg> -2</button></div><div class="inventory"><b>소지품</b>　<span id="items">아직 없음</span></div><button style="margin-top:10px" onclick="show('maps')">맵 나가기</button></section>
+<section id="clear" class="screen" style="text-align:center;justify-content:center"><div class="doodle">✧　✦　✧</div><h1 style="font-size:35px">축하합니다!</h1><p>이 세계에서 탈출했어요.</p><p id="time"></p><button class="primary" onclick="show('maps')">다음 맵 선택</button></section><section id="about" class="screen"><button onclick="show('home')">← 돌아가기</button><h2>ABOUT THIS DREAM</h2><p>손으로 그린 듯한 낙서와 기묘한 꿈의 공간을 탐험하는 모바일 세로형 방탈출 게임 프로토타입입니다.</p><p>오큘리는 맵 안에서만 드물게 등장합니다.</p><p class="sub">현재: 모바일 세로형 프로토타입 · 100개 맵 목록 · 진행은 이 기기에 저장</p></section>
+<div class="modal" id="modal"><div class="dialog"><h2 id="mtitle"></h2><p id="mtext"></p><div id="extra"></div><button style="width:100%;margin-top:9px" onclick="closeModal()">닫기</button></div></div><div id="toast"></div></main>
+<script>
+const names=['백룸','풀룸','인형의 집','끝없는 정원','천국','망상','환상','뒤집어진 방','크리스마스의 악몽','꿈','할로윈 거리','무한의 엘리베이터','등불축제','심해','주차장','다락방','여름날','학교','어린 시절','부서진 오르골','발레학원','숲속','바닷가','하늘','흑백 세상','끝나지 않는 복도','거꾸로 흐르는 도시','유리 미로','구름 속 호텔','빈 쇼핑몰','잠들지 않는 병원','사라진 지하철역','끝없는 계단','가짜 하늘','거대한 시계 속','기억의 미술관','복제된 방','이상한 놀이터','문이 너무 많은 집','시간이 멈춘 거리','별빛 수영장','달의 정원','분홍빛 구름나라','유리 바다','무지개 터널','꽃으로 가득한 방','새벽 4시','별이 내리는 도시','꿈속 기차역','솜사탕 마을','달빛 도서관','시간의 모래시계','구름 위의 집','비밀의 온실','영원한 노을','눈알의 왕국','거대한 입속','얼굴 없는 초상화','끝없는 복사실','비어 있는 박물관','이상한 마네킹 가게','거대한 장난감 상자','그림자 마을','사라지는 집','기억을 먹는 방','붉은 복도','가짜 가족의 집','끝없는 거울방','인형들의 연회','잠긴 꿈','24시간 편의점','폐쇄된 백화점','오래된 영화관','비 오는 버스정류장','빈 교실의 밤','수상한 세탁소','오래된 장난감 가게','이상한 레스토랑','끝나지 않는 지하도','무인 호텔','잊힌 수족관','낡은 사진관','폐쇄된 놀이공원','새벽의 슈퍼마켓','아무도 없는 사무실','종이 세상','낙서 속 세계','거인의 방','미니어처 도시','숫자의 세계','색깔을 잃은 세상','끝없는 미로 정원','바닥이 없는 방','꿈을 만드는 공장','유령 우체국','구멍투성이 세계','깨진 픽셀 세상','시간 여행자의 방','달에 버려진 집','마지막 꿈'];
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let chosen=0,eyes=+(store.get('eyes')||10),view=0,found=[],started=0,hints=0,clueTargets={a:'desk',b:'drawer'},oculiHelped=false;
+function show(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');sync()}function sync(){document.getElementById('eyes').textContent=eyes;document.querySelectorAll('.eyeCount').forEach(x=>x.textContent=eyes);store.set('eyes',eyes)}function toast(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2100)}function attendance(){let d=new Date().toDateString();if(store.get('daily')===d)return toast('오늘은 이미 출석했어요!');store.set('daily',d);eyes+=10;sync();toast('출석 완료! 눈알 토큰 10개 획득!')}
+const palettes={
+  liminal:['#d8d7ce','#aaa79e','#77718b'],nature:['#c7dfc8','#83a88b','#52765e'],water:['#c5dfe2','#739da9','#476b7d'],night:['#b9b4d2','#77718f','#514b70'],warm:['#ead6bd','#c29b79','#876b5b'],pink:['#f0d5df','#c69eae','#8d7187'],mono:['#dededb','#99999a','#55565d'],holiday:['#e7d6c7','#b88983','#765b67'],industrial:['#c7c9c9','#858b90','#555d67'],dream:['#d9d1ed','#a69bc9','#70648e'],
+};
+function textureFor(name,i){
+ const n=name;
+ if(/심해|바다|수영장|수족관|세탁|비 오는/.test(n))return `radial-gradient(ellipse at 20% 25%,#ffffff55 0 2%,transparent 3% 100%),repeating-linear-gradient(${12+i%35}deg,transparent 0 18px,#ffffff24 19px 21px)`;
+ if(/숲|정원|온실|꽃|풀룸/.test(n))return `radial-gradient(ellipse at 15% 22%,#668d6a66 0 12%,transparent 13%),radial-gradient(ellipse at 82% 18%,#668d6a55 0 15%,transparent 16%),repeating-linear-gradient(90deg,transparent 0 35px,#526f5530 36px 38px)`;
+ if(/흑백|색을 잃|박물관|미술관|사진관/.test(n))return `repeating-linear-gradient(90deg,#ffffff20 0 1px,transparent 1px 24px),repeating-linear-gradient(0deg,#33333312 0 1px,transparent 1px 24px)`;
+ if(/크리스마스|할로윈|축제|눈/.test(n))return `radial-gradient(circle at 18% 20%,#fff9 0 2px,transparent 3px),radial-gradient(circle at 72% 31%,#fff8 0 2px,transparent 3px),radial-gradient(circle at 48% 12%,#fff8 0 1px,transparent 2px)`;
+ if(/병원|주차장|지하철|복사실|사무실|공장|지하도/.test(n))return `repeating-linear-gradient(90deg,transparent 0 38px,#343a4420 39px 41px),linear-gradient(90deg,transparent 48%,#ffffff22 49% 51%,transparent 52%)`;
+ if(/분홍|솜사탕|인형|장난감|발레/.test(n))return `radial-gradient(ellipse at 18% 22%,#fff8 0 10%,transparent 11%),radial-gradient(ellipse at 82% 16%,#fff7 0 13%,transparent 14%)`;
+ if(/새벽|달|별|밤|유령|그림자/.test(n))return `radial-gradient(circle at 20% 17%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 76% 23%,#fff8 0 2px,transparent 3px),radial-gradient(ellipse at 50% 0%,#ffffff30,transparent 60%)`;
+ if(/하늘|천국|구름|꿈|환상|망상|낙서|종이/.test(n))return `radial-gradient(ellipse at 22% 25%,#ffffff77 0 9%,transparent 10%),radial-gradient(ellipse at 78% 18%,#ffffff66 0 12%,transparent 13%),repeating-linear-gradient(${i%50}deg,transparent 0 30px,#ffffff20 31px 32px)`;
+ return `repeating-linear-gradient(${(i*19)%90}deg,transparent 0 31px,#ffffff20 32px 34px),radial-gradient(ellipse at 50% 0%,#ffffff55,transparent 65%)`;
+}
+function paletteFor(name,i){
+ const n=name;
+ if(/심해|바다|수영장|수족관|세탁|비 오는/.test(n))return palettes.water;
+ if(/숲|정원|온실|꽃|풀룸|나무/.test(n))return palettes.nature;
+ if(/흑백|색을 잃|박물관|미술관|사진관/.test(n))return palettes.mono;
+ if(/크리스마스|할로윈|축제|눈/.test(n))return palettes.holiday;
+ if(/병원|주차장|지하철|복사실|사무실|공장|지하도/.test(n))return palettes.industrial;
+ if(/분홍|솜사탕|인형|장난감|발레/.test(n))return palettes.pink;
+ if(/새벽|달|별|밤|유령|그림자|마지막 꿈/.test(n))return palettes.night;
+ if(/하늘|천국|구름|꿈|환상|망상|낙서|종이/.test(n))return palettes.dream;
+ if(/여름|바닷가|편의점|레스토랑|호텔|쇼핑몰|백화점/.test(n))return palettes.warm;
+ return palettes.liminal;
+}
+const puzzleKinds=['숫자 순서','색의 배열','기호의 반복','시간의 흔적','위치의 규칙'];
+// 맵별 정답은 00~99의 순열로 배정한다. 37과 100은 서로소이므로 100개 모두 중복되지 않는다.
+const puzzleAnswers=names.map((_,i)=>String((13+i*37)%100).padStart(2,'0'));
+function validatePuzzleAnswers(){
+  const unique=new Set(puzzleAnswers);
+  if(puzzleAnswers.length!==100||unique.size!==100||puzzleAnswers.some(x=>!/^\d{2}$/.test(x)))
+    throw new Error('맵 퍼즐 정답 중복 또는 형식 오류');
+  return true;
+}
+function codeFor(i){return puzzleAnswers[i]}
+// 100개 맵은 공통 조작법을 공유하지만, 각 맵의 테마·단서 문장·조사 대상은 따로 구성한다.
+const puzzleScenes=[
+  {a:'벽지 뒤에 접힌 낡은 쪽지가 있다.',b:'서랍 안쪽에는 누군가 급히 남긴 메모가 붙어 있다.',ca:d=>`쪽지의 문 번호에서 맨 앞에 적힌 숫자를 확인했다. (${d}번째 표시)`,cb:d=>`열쇠의 각인에서 마지막에 남은 숫자를 확인했다. (${d}번째 표시)`,rule:'쪽지와 열쇠 각인의 표시 순서를 대조한다.'},
+  {a:'창가에 색이 바랜 유리 조각이 놓여 있다.',b:'바닥에는 색연필로 그은 짧은 선이 남아 있다.',ca:d=>`유리 조각 뒷면에 첫 번째 색의 번호 ${d}가 희미하게 보인다.`,cb:d=>`바닥의 색연필 표식은 두 번째 색의 번호 ${d}를 가리킨다.`,rule:'색 견본의 번호를 왼쪽부터 읽는다.'},
+  {a:'벽에 작은 종이별들이 붙어 있다.',b:'천장 아래 흔들리는 장식에서 소리가 난다.',ca:d=>`별의 개수를 세어 보니 ${d}개다.`,cb:d=>`장식이 멈춘 뒤 짧게 울린 횟수는 ${d}번이다.`,rule:'별의 개수 다음에 종소리 횟수를 입력한다.'},
+  {a:'멈춰 선 시계의 유리 안쪽에 글씨가 있다.',b:'탁자 위 회중시계의 뒷면이 열려 있다.',ca:d=>`큰 시계의 짧은 바늘이 가리키던 숫자는 ${d}이다.`,cb:d=>`회중시계 뒷면에는 두 번째 숫자 ${d}가 새겨져 있다.`,rule:'두 시계에서 발견한 숫자를 순서대로 입력한다.'},
+  {a:'바닥 타일 몇 장에 작은 표시가 있다.',b:'벽 선반에 놓인 상자 안에 격자 그림이 있다.',ca:d=>`입구 쪽 위 칸에 표시된 숫자는 ${d}이다.`,cb:d=>`상자 그림의 아래 칸에서 숫자 ${d}를 찾았다.`,rule:'위쪽 칸, 아래쪽 칸 순서로 읽는다.'},
+  {a:'찢어진 사진의 뒷면에 연필 자국이 남아 있다.',b:'사진틀 뒤쪽에서 작은 필름 조각을 찾았다.',ca:d=>`사진 뒷면의 첫 장면 번호는 ${d}이다.`,cb:d=>`필름 가장자리에 다음 장면 번호 ${d}가 찍혀 있다.`,rule:'사진과 필름의 장면 번호를 이어 붙인다.'},
+  {a:'책등에 서로 다른 기호가 눌러 찍혀 있다.',b:'책갈피에 기호를 해독한 흔적이 있다.',ca:d=>`첫 번째 기호 옆에 대응 숫자 ${d}가 적혀 있다.`,cb:d=>`책갈피가 가리키는 두 번째 기호의 숫자는 ${d}이다.`,rule:'기호표의 순서에 맞춰 숫자를 읽는다.'},
+  {a:'문 옆에 오래된 자물쇠가 매달려 있다.',b:'바닥에 자물쇠의 회전 흔적이 남아 있다.',ca:d=>`자물쇠의 첫 번째 홈은 ${d}번째에 맞춰져 있다.`,cb:d=>`바닥의 회전 흔적은 ${d}번째 눈금을 가리킨다.`,rule:'첫 번째 홈과 회전 눈금의 숫자를 입력한다.'},
+  {a:'벽에 누군가 그린 길 찾기 그림이 있다.',b:'출구 앞에는 작은 발자국이 이어져 있다.',ca:d=>`그림에서 막다른 길을 피한 첫 갈림길은 ${d}번이다.`,cb:d=>`발자국이 멈춘 마지막 칸은 ${d}번이다.`,rule:'길 그림의 첫 갈림길과 마지막 칸을 읽는다.'},
+  {a:'낡은 라디오의 주파수 눈금이 흔들린다.',b:'스피커 아래 접힌 종이에서 숫자를 찾았다.',ca:d=>`잡음 사이에 맞춰진 첫 주파수 눈금은 ${d}이다.`,cb:d=>`종이에 적힌 마지막 방송 채널은 ${d}이다.`,rule:'라디오 눈금과 방송 채널을 차례로 입력한다.'}
+]
+function clueFor(i,part){
+ const digit=Number(codeFor(i)[part==='a'?0:1]);
+ const marks=digit===0?10:digit;
+ const glyph=['✦','○','△','□','◇','☾','＋','※','♡','⌁'][i%10];
+ const sequence=Array.from({length:marks},(_,n)=>glyph).join(' ');
+ const scene=puzzleScenes[i%puzzleScenes.length];
+ const source=part==='a'?'첫 번째 단서':'두 번째 단서';
+ const description=part==='a'?scene.a:scene.b;
+ const instruction=part==='a'?'표시된 기호를 하나씩 세어 보자.':'두 번째 장소에서도 같은 방식으로 기호를 세어 보자.';
+ return `${names[i]} — ${source}\n\n${description}\n\n${sequence}\n\n${instruction} 열 개라면 암호에서는 0으로 읽는다.`;
+}
+function getCleared(){try{const v=JSON.parse(store.get('clearedMaps')||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+function render(){const list=document.getElementById('maplist');if(!list)return;const doneMaps=getCleared();list.innerHTML=names.map((n,i)=>{let done=doneMaps.includes(i);return `<button type="button" class="map" onclick="choose(${i})"><b>${String(i+1).padStart(2,'0')} · ${n}</b><small>${done?'탈출 완료 · 다시 플레이 가능':'플레이 가능'}</small></button>`}).join('')}
+function choose(i){chosen=i;document.getElementById('maptitle').textContent=names[i];show('entry')}
+function architectureFor(name){
+ if(/숲|정원|온실|꽃|풀룸/.test(name))return 'forest';
+ if(/바다|심해|수영장|수족관|세탁|비 오는/.test(name))return 'water';
+ if(/병원|주차장|지하철|복사실|사무실|공장|지하도|백화점|쇼핑몰/.test(name))return 'industrial';
+ if(/도서관|서재|책|박물관|미술관/.test(name))return 'library';
+ if(/분홍|솜사탕|인형|장난감|발레/.test(name))return 'pink';
+ if(/거울|유리|복제|초상화/.test(name))return 'mirror';
+ if(/하늘|천국|구름|별빛|별이|달의|구름 위/.test(name))return 'sky';
+ if(/시계|시간|새벽|모래시계/.test(name))return 'clock';
+ if(/놀이공원|장난감 상자|놀이터/.test(name))return 'toy';
+ if(/흑백|색깔을 잃/.test(name))return 'mono';
+ return 'liminal';
+}
+function mapAtmosphere(name,i){
+ const subjects={
+ '백룸':'형광등이 윙윙거리는 누런 복도와 축축한 카펫', '풀룸':'물이 얕게 고인 민트빛 방', '인형의 집':'작은 가구와 레이스 커튼이 놓인 축소된 거실',
+ '끝없는 정원':'벽을 뚫고 자란 덩굴과 오래된 분수', '천국':'구름처럼 부드러운 흰 계단과 높은 아치', '심해':'푸른 수압의 흔적과 유리 너머 흔들리는 그림자',
+ '주차장':'번호가 지워진 콘크리트 기둥과 희미한 차선', '학교':'오래된 교실 책상과 칠판 가루', '발레학원':'바가 설치된 연습실과 낡은 거울',
+ '달빛 도서관':'천장까지 닿는 책장과 은빛 창문', '비밀의 온실':'유리 천장 아래 자란 커다란 잎사귀', '거울 미로':'반사된 문이 겹쳐 보이는 좁은 통로'
+ };
+ return subjects[name]||`${['기울어진 벽과 낡은 가구','희미한 조명 아래 놓인 오래된 물건','비현실적인 창문과 길게 늘어진 그림자','종이 질감의 벽과 어긋난 바닥 무늬'][i%4]}가 있는 ${name} 공간`;
+}
+function startGame(){
+ found=[];view=0;hints=0;oculiHelped=false;started=Date.now();
+ document.getElementById('progress').textContent=0;
+ document.getElementById('playingMap').textContent=names[chosen];
+ const rule='각 단서의 기호 개수를 세고 첫 번째 단서, 두 번째 단서 순서로 입력한다. 열 개는 0이다.';
+ document.getElementById('sceneLabel').textContent=names[chosen]+' · '+mapAtmosphere(names[chosen],chosen);
+ document.getElementById('scene').dataset.puzzleRule=rule;
+ const t=paletteFor(names[chosen],chosen),scene=document.getElementById('scene');
+ scene.className='scene arch-'+architectureFor(names[chosen]);
+ document.getElementById('sceneLabel').textContent=names[chosen]+' · '+mapAtmosphere(names[chosen],chosen);
+ const hue=(chosen*3.6)%360;
+ // 100개 맵은 테마 팔레트에 고유한 색조·빛·바닥 패턴을 더해 각기 다른 공간 인상을 갖는다.
+ scene.style.backgroundColor=t[0];
+ scene.style.backgroundImage=`${textureFor(names[chosen],chosen)},radial-gradient(ellipse at ${(18+(chosen*17)%64)}% ${(12+(chosen*11)%28)}%,${t[0]} 0 12%,transparent 42%),linear-gradient(180deg,${t[0]} 0 56%,${t[1]} 56% 100%)`;
+ scene.style.backgroundSize='cover';scene.style.borderColor=t[2];scene.style.filter='none';scene.dataset.world=String(chosen%10);scene.dataset.map=String(chosen);
+ document.getElementById('clock').style.borderColor=t[2];
+ document.getElementById('clock').textContent=['Ⅲ','◇','✳','Ⅸ','□','☾','＋','∞'][chosen%8];
+ const targetPairs=[['desk','drawer'],['shelf','books'],['lamp','poster'],['rug','plant'],['books','desk'],['poster','drawer'],['plant','shelf'],['lamp','rug']];
+ clueTargets={a:targetPairs[chosen%targetPairs.length][0],b:targetPairs[chosen%targetPairs.length][1]};
+ const propNames={desk:'책상',drawer:'서랍',shelf:'선반',books:'책',lamp:'조명',plant:'화분',rug:'러그',poster:'액자'};
+ document.getElementById('hotA').textContent=propNames[clueTargets.a]+'의 흔적';document.getElementById('hotB').textContent=propNames[clueTargets.b]+' 조사';
+ // 맵별 가구 배치 변형: 선반·책·조명·식물·러그·액자·소파를 조합해 빈 방처럼 보이지 않게 한다.
+ const props=[...scene.querySelectorAll('.prop')];
+ props.forEach((el,j)=>{el.style.display=((chosen+j*3)%7===0 && j>3)?'none':'block';el.style.opacity=String(.78+((chosen+j)%3)*.1);});
+ // 맵마다 가구 위치와 크기를 조금씩 바꿔 동일한 방의 복사본처럼 보이지 않게 한다.
+ const shelf=scene.querySelector('.shelf'),plant=scene.querySelector('.plant'),poster=scene.querySelector('.poster');
+ shelf.style.right=(4+(chosen%4)*2)+'%';shelf.style.width=(19+(chosen%3)*3)+'%';
+ plant.style.left=(4+(chosen%5)*3)+'%';poster.style.left=(48+(chosen%4)*5)+'%';
+ document.querySelector('.rug').style.transform=`rotate(${(chosen%9)-4}deg) scale(${1+(chosen%3)*.04})`;
+ const desk=scene.querySelector('.desk'),drawer=scene.querySelector('.drawer'),win=scene.querySelector('.window');
+ desk.style.background=['#a18f7f','#8e9d83','#9a8294','#8d9ca5'][chosen%4];
+ drawer.style.background=['#87786d','#6f887d','#927b8c','#777d89'][chosen%4];
+ win.style.background=`linear-gradient(${t[0]} 0 58%,${t[1]} 58%)`;
+ document.getElementById('items').textContent='아직 없음';updateItems();
+ document.getElementById('view').textContent='시점 1 / 6';scene.style.transform='none';scene.dataset.view='0';scene.querySelectorAll('.prop').forEach(el=>el.style.translate='0 0');
+ scene.querySelectorAll('.oculi').forEach(el=>el.remove());
+ if([13,27,55,67,80,98].includes(chosen)){const eye=document.createElement('button');eye.type='button';eye.className='oculi';eye.setAttribute('aria-label','오큘리 조사');eye.innerHTML='<span class="lid"></span>';eye.addEventListener('click',()=>inspect('oculi'));scene.appendChild(eye);}
+ show('game');
+ const eye=scene.querySelector('.oculi');if(eye){scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5;eye.style.left=`${Math.max(4,Math.min(88,50+x*24))}%`;},{once:false});}
+}
+function rotate(d){view=(view+d+6)%6;document.getElementById('view').textContent=`시점 ${view+1} / 6`;const scene=document.getElementById('scene');scene.style.backgroundPosition=`${(view*17+chosen*7)%100}% 0`;scene.style.setProperty('--view-turn',view);scene.dataset.view=String(view);scene.querySelectorAll('.prop').forEach((el,j)=>{el.style.translate=`${((view+j)%3-1)*2}px 0`;});const eye=scene.querySelector('.oculi');if(eye){eye.style.transform=`rotate(${(view-2)*3}deg)`;eye.style.left=`${[42,48,54,58,50,44][view]}%`;eye.title='오큘리 조사';}}
+function inspect(x){if(x==='clueA')x=clueTargets.a;if(x==='clueB')x=clueTargets.b;if(x==='oculi'){if(!oculiHelped){oculiHelped=true;const missing=found.includes('a')?'b':'a';modal('오큘리의 시선','눈동자가 아직 조사하지 않은 물건인 '+({desk:'책상',drawer:'서랍',shelf:'선반',books:'책',lamp:'조명',plant:'화분',rug:'러그',poster:'액자'}[clueTargets[missing]])+' 쪽으로 천천히 움직인다.\n\n오큘리는 답을 알려주지 않는다. 대신 놓친 단서를 가리킨다.');}else modal('오큘리','눈동자가 당신을 바라보다가 천천히 감겼다. 더는 힌트를 주지 않는다.');return}if(['desk','drawer','shelf','books','lamp','plant','rug','poster'].includes(x)){if(x===clueTargets.a){if(!found.includes('a'))found.push('a');progress();updateItems();modal('첫 번째 단서',clueFor(chosen,'a'));return}if(x===clueTargets.b){if(!found.includes('b'))found.push('b');progress();updateItems();modal('두 번째 단서',clueFor(chosen,'b')+'\n\n'+puzzleScenes[chosen%puzzleScenes.length].rule);return}const propText={desk:'책상 모서리에 잉크 자국이 겹겹이 말라 있다. 서랍과 책상 위를 더 살펴보자.',drawer:'서랍 안쪽에는 종이 가루와 오래된 접착 자국이 남아 있다.',shelf:'선반의 물건들이 누군가 정한 순서대로 놓여 있다.',books:'책등의 높낮이가 일정한 규칙을 이루는 듯하다.',lamp:'전등갓 안쪽에 작은 낙서가 빛에 비쳐 보인다.',plant:'화분 흙 위에 종이 조각 하나가 반쯤 묻혀 있다.',rug:'러그를 살짝 밀자 바닥에 다른 색의 타일이 드러난다.',poster:'액자 유리에는 방 안의 모습과 조금 다른 그림자가 비친다.'};const flavor=`${names[chosen]}의 ${propText[x]}
+
+${mapAtmosphere(names[chosen],chosen)} 속에서 이 물건은 유난히 눈에 띈다. 다른 단서와 연결되는지 기억해 두자.`;modal('오브젝트 조사',flavor);return}if(x==='clueA'){if(!found.includes('a'))found.push('a');progress();modal('첫 번째 단서',clueFor(chosen,'a'))}else if(x==='clueB'){if(!found.includes('b'))found.push('b');progress();found.includes('a')?modal('두 번째 단서',clueFor(chosen,'b')+' '+puzzleScenes[chosen%puzzleScenes.length].rule):modal('수상한 물건','무언가 적혀 있지만, 먼저 공간의 표식을 살펴보자.');updateItems()}else if(x==='exit'){if(found.includes('a')&&found.includes('b'))modal('잠긴 출구','두 단서의 기호 개수를 순서대로 세어 두 자리 암호를 입력하자. 열 개는 0이다.',`<input id="code" inputmode="numeric" maxlength="2" placeholder="두 자리 암호"><button class="primary" style="width:100%" onclick="unlock()">열기</button>`);else modal('잠긴 출구','출구는 잠겨 있다. 공간의 단서 두 가지를 먼저 찾아보자.')}}
+function progress(){let n=(found.includes('a')?35:0)+(found.includes('b')?35:0)+(found.includes('key')?30:0);document.getElementById('progress').textContent=n}
+function updateItems(){let a=[];if(found.includes('a'))a.push('첫 번째 단서');if(found.includes('b'))a.push('두 번째 단서');if(found.includes('key'))a.push('탈출 열쇠');document.getElementById('items').textContent=a.join(' · ')||'아직 없음'}
+function unlock(){if(document.getElementById('code').value===codeFor(chosen)){if(!found.includes('key'))found.push('key');updateItems();progress();closeModal();modal('잠금이 풀렸다','출구가 천천히 열린다. 이 세계를 빠져나갈 수 있다.','<button class="primary" style="width:100%" onclick="finish()">탈출하기</button>')}else toast('암호가 맞지 않는다. 단서를 다시 읽어보자.')}
+function finish(){closeModal();let s=Math.floor((Date.now()-started)/1000);document.getElementById('time').textContent=`걸린 시간: ${Math.floor(s/60)}분 ${s%60}초`;let done=getCleared();if(!done.includes(chosen))done.push(chosen);store.set('clearedMaps',JSON.stringify(done));render();show('clear')}
+function hint(){if(eyes<2)return toast('눈알 토큰이 부족해요. 출석으로 10개를 받을 수 있어요.');eyes-=2;sync();hints++;let msg=hints===1?'먼저 공간의 표식을 살펴보고, 그다음 메모나 물건을 조사해 보자.':hints===2?`이 맵의 암호는 두 자리다. 첫 번째 단서가 앞자리, 두 번째 단서가 뒷자리를 알려준다.`:'각 단서에 반복된 기호의 개수를 세어 보자. 열 개는 암호에서 0을 뜻한다. 두 단서의 순서도 확인하자.';modal('힌트',msg)}
+function modal(t,m,e=''){document.getElementById('mtitle').textContent=t;document.getElementById('mtext').textContent=m;document.getElementById('extra').innerHTML=e;document.getElementById('modal').classList.add('show')}function closeModal(){document.getElementById('modal').classList.remove('show')}// 버튼 핸들러를 먼저 전역에 연결한 뒤 화면을 초기화
+Object.assign(window,{show,attendance,choose,startGame,rotate,inspect,hint,closeModal,unlock,finish});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('prop')){e.preventDefault();e.target.click()}});
+try{validatePuzzleAnswers();render();sync();}catch(e){console.error('DREAM ESCAPE 초기화 오류:',e);const t=document.getElementById('toast');if(t){t.textContent='화면을 준비하지 못했어요. 페이지를 새로 열어주세요.';t.style.display='block'}}
+</script></body></html>
